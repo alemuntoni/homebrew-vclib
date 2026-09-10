@@ -71,17 +71,25 @@ class Vclib < Formula
     
     # Stage all resources into their respective folders
     resources.each do |r|
-      r.stage deps_dir/"#{r.name}-src"
+      if r.name == "imgui"
+        # imgui requires to be inside a folder named 'imgui' because vclib uses #include <imgui/imgui.h>
+        r.stage deps_dir/"imgui-src/imgui"
+      elsif r.name == "stb"
+        # stb has a hardcoded path in vclib's CMakeLists: ${CMAKE_CURRENT_BINARY_DIR}/stb_include/stb
+        r.stage buildpath/"build/3rdparty/stb_include/stb"
+      else
+        r.stage deps_dir/"#{r.name}-src"
+      end
     end
 
     args = std_cmake_args + %W[
       --preset=vclib-all-install
       -DFETCHCONTENT_SOURCE_DIR_BGFX=#{deps_dir}/bgfx-src
-      -DFETCHCONTENT_SOURCE_DIR_IMGUI=#{deps_dir}/imgui-src
+      -DFETCHCONTENT_SOURCE_DIR_IMGUI=#{deps_dir}/imgui-src/imgui
       -DFETCHCONTENT_SOURCE_DIR_LIBIGL=#{deps_dir}/libigl-src
       -DFETCHCONTENT_SOURCE_DIR_NLOHMANN_JSON=#{deps_dir}/nlohmann_json-src
       -DFETCHCONTENT_SOURCE_DIR_POISSONRECON=#{deps_dir}/poissonrecon-src
-      -DFETCHCONTENT_SOURCE_DIR_STB=#{deps_dir}/stb-src
+      -DFETCHCONTENT_SOURCE_DIR_STB=#{buildpath}/build/3rdparty/stb_include/stb
       -DFETCHCONTENT_SOURCE_DIR_TINYGLTF=#{deps_dir}/tinygltf-src
       -DFETCHCONTENT_SOURCE_DIR_VCGLIB=#{deps_dir}/vcglib-src
     ]
