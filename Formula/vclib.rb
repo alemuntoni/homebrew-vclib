@@ -22,9 +22,12 @@ class Vclib < Formula
   depends_on "tbb"
 
   # FetchContent Dependencies (Resources)
+  
+  # bgfx.cmake uses submodules, so we must clone it via git
   resource "bgfx" do
-    url "https://github.com/bkaradzic/bgfx.cmake/archive/refs/tags/v1.157.9470-570.tar.gz"
-    sha256 "9beb26774200764316c30c7f5007fff8e02b8057e1c815b21a5047a7d3288982"
+    url "https://github.com/bkaradzic/bgfx.cmake.git",
+        tag:      "v1.157.9470-570",
+        revision: "27cf316a82962063c3d213a02bf904a3ab644029"
   end
 
   resource "imgui" do
