@@ -1,10 +1,10 @@
 class Vclib < Formula
   desc "The Visual Computing Library"
-  homepage "https://github.com/alemuntoni/vclib"
+  homepage "https://github.com/cnr-isti-vclab/vclib"
   url "https://github.com/alemuntoni/vclib/archive/refs/tags/v0.0.1.tar.gz"
   sha256 "1095d631a4ea79db19928b22b8e39f532900b6dcc1e809c65e5b143f4edd1a92" # generated with `shasum -a 256 <file>`
   license "MPL-2.0"
-  head "https://github.com/alemuntoni/vclib.git", branch: "main"
+  head "https://github.com/cnr-isti-vclab/vclib.git", branch: "main"
 
   # Build tools
   depends_on "cmake" => :build
@@ -42,7 +42,7 @@ class Vclib < Formula
     sha256 "4b92eb0c06d10683f7447ce9406cb97cd4b453be18d7279320f7b2f025c10187"
   end
 
-  resource "poisson_recon" do
+  resource "poissonrecon" do
     url "https://github.com/mkazhdan/PoissonRecon/archive/262b0f539d404057d1f36e1adc07fc9388678899.tar.gz"
     sha256 "4a07ad091a63cc8403c57a8906b97b41d07c2fd87aa8aad0e7680dac20c4dcd5"
   end
@@ -57,7 +57,7 @@ class Vclib < Formula
     sha256 "456b89f51ec64e0e982bc5e3ab57e945092b3005a8e726b271d202850619c643"
   end
 
-  resource "vcg" do
+  resource "vcglib" do
     url "https://github.com/cnr-isti-vclab/vcglib/archive/refs/heads/main.tar.gz"
     sha256 "7598d8cfe81002c49b409af06086e6ed62d8175f5c6a398360afb035c1a24501"
   end
@@ -77,10 +77,10 @@ class Vclib < Formula
       -DFETCHCONTENT_SOURCE_DIR_IMGUI=#{deps_dir}/imgui-src
       -DFETCHCONTENT_SOURCE_DIR_LIBIGL=#{deps_dir}/libigl-src
       -DFETCHCONTENT_SOURCE_DIR_NLOHMANN_JSON=#{deps_dir}/nlohmann_json-src
-      -DFETCHCONTENT_SOURCE_DIR_POISSON-RECON=#{deps_dir}/poisson_recon-src
+      -DFETCHCONTENT_SOURCE_DIR_POISSONRECON=#{deps_dir}/poissonrecon-src
       -DFETCHCONTENT_SOURCE_DIR_STB=#{deps_dir}/stb-src
       -DFETCHCONTENT_SOURCE_DIR_TINYGLTF=#{deps_dir}/tinygltf-src
-      -DFETCHCONTENT_SOURCE_DIR_VCG=#{deps_dir}/vcg-src
+      -DFETCHCONTENT_SOURCE_DIR_VCGLIB=#{deps_dir}/vcglib-src
     ]
 
     system "cmake", "-S", ".", "-B", "build", "-G", "Ninja", *args
