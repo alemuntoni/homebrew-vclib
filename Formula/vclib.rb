@@ -1,8 +1,8 @@
 class Vclib < Formula
   desc "The Visual Computing Library"
   homepage "https://github.com/cnr-isti-vclab/vclib"
-  url "https://github.com/alemuntoni/vclib/archive/refs/tags/v0.0.0.tar.gz"
-  sha256 "1095d631a4ea79db19928b22b8e39f532900b6dcc1e809c65e5b143f4edd1a92" # generated with `shasum -a 256 <file>`
+  url "https://github.com/alemuntoni/vclib/archive/refs/tags/v0.1.0.tar.gz"
+  sha256 "1031fd9288963628f26b9721d0a498acba9fbdd4ba0d24fb04aacc8b88e993dc" # generated with `shasum -a 256 <file>`
   license "MPL-2.0"
   head "https://github.com/cnr-isti-vclab/vclib.git", branch: "main"
 
