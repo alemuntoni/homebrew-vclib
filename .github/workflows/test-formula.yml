@@ -1,0 +1,26 @@
+name: Test Formula
+
+on:
+  pull_request:
+    paths:
+      - "Formula/**"
+      - ".github/workflows/test-formula.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: macos-latest
+    steps:
+      - name: Set up Homebrew
+        id: set-up-homebrew
+        uses: Homebrew/actions/setup-homebrew@main
+
+      - name: Install vclib
+        run: brew install --build-from-source --verbose ${{ steps.set-up-homebrew.outputs.tap-name }}/vclib
+
+      - name: Test vclib
+        run: brew test --verbose ${{ steps.set-up-homebrew.outputs.tap-name }}/vclib
